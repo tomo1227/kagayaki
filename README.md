@@ -1,17 +1,17 @@
 # kagayaki
 
-A modern, fast, and configurable [rehype](https://github.com/rehypejs/rehype) plugin for code syntax highlighting, powered by [Shiki](https://shiki.style). A drop-in reimagining of [rehype-pretty-code](https://rehype-pretty.pages.dev) — same familiar markup, cleaner API, fewer footguns.
+[Shiki](https://shiki.style) を使用した、モダンで高速かつ設定可能なコードシンタックスハイライト用の [rehype](https://github.com/rehypejs/rehype) プラグインです。
 
 [![npm](https://img.shields.io/npm/v/kagayaki)](https://www.npmjs.com/package/kagayaki)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-- **Zero-config dual themes** — pass `{ dark, light }` and get CSS-variable output that follows `prefers-color-scheme` or any class/dark-mode toggle.
-- **Familiar output** — emits the same `data-rehype-pretty-code-figure` / `data-line` / `data-highlighted-line` markup ecosystem tooling already targets, so migration is mostly a one-liner.
-- **Fast** — highlighters are cached on `globalThis` and shared across the whole pipeline; identical options are never rebuilt.
-- **No style spam** — the copy-button `<style>` is injected **once per document**, not once per code block.
-- **Escape hatch that actually works** — `` `\{:js}` `` renders as literal text `` `{:js}` ``; mid-string escapes like `` `x\{:js}` `` keep the prefix.
+- **設定不要のデュアルテーマ** — `{ dark, light }` を渡すだけで、`prefers-color-scheme` や任意のクラス/ダークモードトグルに追従する CSS 変数出力を得られます。
+- **親しみやすい出力** — すでに各種ツールが対応している `data-line` / `data-highlighted-line` マークアップと同じものを出力します。
+- **高速** — ハイライターは `globalThis` 上でキャッシュされ、パイプライン全体で共有されます。同一のオプションでは再構築されません。
+- **スタイルの重複出力なし** — コピーボタン用の `<style>` はコードブロックごとではなく、**ドキュメントごとに 1 回**だけ注入されます。
+- **確実に機能するエスケープ** — `` `\{:js}` `` はリテラルテキスト `` `{:js}` `` としてレンダリングされ、文字列途中のエスケープ `` `x\{:js}` `` もプレフィックスを保持します。
 
-## Install
+## インストール
 
 ```bash
 # bun
@@ -22,9 +22,9 @@ npm install kagayaki
 pnpm add kagayaki
 ```
 
-Peer deps: `shiki ^1 || ^2 || ^3 || ^4`. `unified ^11` is optional — provide it yourself if you use `unified().use()` directly (MDX pipelines already have it).
+Peer deps: `shiki ^1 || ^2 || ^3 || ^4`。`unified ^11` はオプションです — `unified().use()` を直接使う場合のみ自身で提供してください(MDX パイプラインにはすでに含まれています)。
 
-## Quick start
+## クイックスタート
 
 ```ts
 import { rehypeKagayaki } from "kagayaki";
@@ -34,33 +34,33 @@ await unified()
     themes: { dark: "github-dark", light: "github-light" },
     copyButton: { visibility: "hover" },
   })
-  .use(remarkRehype) // or feed an HTML hast tree directly
+  .use(remarkRehype) // または HTML/hast ツリーを直接渡す
   .use(rehypeStringify);
 ```
 
-## Options
+## オプション
 
-| Option | Type | Default | Description |
+| オプション | 型 | デフォルト | 説明 |
 | --- | --- | --- | --- |
-| `themes` | `string \| Record<string, string>` | — | Single theme name or named theme map. Map keys become CSS variable suffixes (`--shiki-dark`, `--shiki-light`, …). |
-| `defaultLang` | `string` | `"plaintext"` | Language used when a block has no `language-*` class. |
-| `keepBackground` | `boolean` | `true` | Keep Shiki's computed background on `<pre>`. |
-| `grid` | `boolean` | `true` | Use CSS grid layout for line numbers. |
-| `copyButton` | `object` | — | Copy button config; omit to disable. |
-| `copyButton.visibility` | `"hover" \| "always"` | `"hover"` | Show on hover only, or always. |
-| `copyButton.feedbackDuration` | `number` | `3000` | ms the "Copied!" state stays. |
-| `copyButton.copyIcon` / `successIcon` | `string` | built-in | Custom SVG (data URI or markup). |
-| `copyButton.copyLabel` / `copiedLabel` | `string` | `"Copy code"` / `"Copied!"` | Button tooltip / feedback text. |
-| `transformers` | `unknown[]` | `[]` | Shiki transformers passed straight through. |
-| `bypassInlineCode` | `boolean` | `false` | Skip inline-code highlighting (escapes are still unwrapped). |
-| `onVisitLine` | `(el, line) => void` | — | Hook per rendered line. |
-| `onVisitHighlightedLine` | `(el) => void` | — | Hook per highlighted line. |
-| `onVisitHighlightedChars` | `(el, id) => void` | — | Hook per highlighted word. |
-| `onVisitTitle` / `onVisitCaption` | `(el) => void` | — | Hook per title / caption. |
+| `themes` | `string \| Record<string, string>` | — | 単一のテーマ名、または名前付きテーママップ。マップのキーが CSS 変数のサフィックスになります(`--shiki-dark`、`--shiki-light` など)。 |
+| `defaultLang` | `string` | `"plaintext"` | `language-*` クラスを持たないブロックに使用される言語。 |
+| `keepBackground` | `boolean` | `true` | Shiki が計算した背景色を `<pre>` に保持します。 |
+| `grid` | `boolean` | `true` | 行番号に CSS グリッドレイアウトを使用します。 |
+| `copyButton` | `object` | — | コピーボタンの設定。省略で無効化。 |
+| `copyButton.visibility` | `"hover" \| "always"` | `"hover"` | ホバー時のみ表示、または常に表示。 |
+| `copyButton.feedbackDuration` | `number` | `3000` | "Copied!" 状態が表示される時間(ms)。 |
+| `copyButton.copyIcon` / `successIcon` | `string` | 内蔵 | カスタム SVG(data URI またはマークアップ)。 |
+| `copyButton.copyLabel` / `copiedLabel` | `string` | `"Copy code"` / `"Copied!"` | ボタンのツールチップ / フィードバックテキスト。 |
+| `transformers` | `unknown[]` | `[]` | Shiki の transformers をそのまま渡します。 |
+| `bypassInlineCode` | `boolean` | `false` | インラインコードのハイライトをスキップ(エスケープは展開されます)。 |
+| `onVisitLine` | `(el, line) => void` | — | レンダリングされた行ごとに呼ばれるフック。 |
+| `onVisitHighlightedLine` | `(el) => void` | — | ハイライト行ごとに呼ばれるフック。 |
+| `onVisitHighlightedChars` | `(el, id) => void` | — | ハイライトされた単語ごとに呼ばれるフック。 |
+| `onVisitTitle` / `onVisitCaption` | `(el) => void` | — | タイトル / キャプションごとに呼ばれるフック。 |
 
-## Meta syntax
+## メタ構文
 
-Attach options to a fenced block's info string:
+フェンスされたコードブロックの info string にオプションを指定できます:
 
 ````md
 ```ts {1,3-5} title="app.ts" caption="highlighted"
@@ -70,29 +70,29 @@ const c = 3;
 ```
 ````
 
-| Syntax | Meaning |
+| 構文 | 意味 |
 | --- | --- |
-| `{1}`, `{1,3-5}` | Highlight lines (1-indexed). |
-| `{1-2#id}` | Give a highlighted range an anchor id (`data-highlighted-line-id`). |
-| `/word/` | Highlight first match of a word. |
-| `/word/2`, `/word/1-3`, `/word/{1:3}` | Highlight the nth / a range of occurrences. |
-| `/word/{2}#id` | Occurrence with an anchor id. |
-| `=2` / `=2-4` | Shorthand for `{2}` / `{2-4}`. |
-| `title="…"` / `title:'…'` | Render a `<figcaption>` title. |
-| `caption="…"` | Render a `<figcaption>` caption. |
-| `showLineNumbers` | Show line numbers. |
-| `showLineNumbers{5}` | Show line numbers starting at 5. |
+| `{1}`、`{1,3-5}` | 行をハイライト(1始まり)。 |
+| `{1-2#id}` | ハイライト範囲にアンカー id を付与(`data-highlighted-line-id`)。 |
+| `/word/` | 単語の最初のマッチをハイライト。 |
+| `/word/2`、`/word/1-3`、`/word/{1:3}` | n 番目 / 範囲のオカレンスをハイライト。 |
+| `/word/{2}#id` | オカレンスにアンカー id を付与。 |
+| `=2` / `=2-4` | `{2}` / `{2-4}` の省略記法。 |
+| `title="…"` / `title:'…'` | `<figcaption>` タイトルをレンダリング。 |
+| `caption="…"` | `<figcaption>` キャプションをレンダリング。 |
+| `showLineNumbers` | 行番号を表示。 |
+| `showLineNumbers{5}` | 5 行目から行番号を表示。 |
 
-### Inline code
+### インラインコード
 
-Inline code spans can specify a language with a trailing `{:lang}`:
+インラインコードスパンは、末尾に `{:lang}` を付けることで言語を指定できます:
 
-- `` `const x = 1{:js}` `` → highlighted inline `const x = 1` as JavaScript.
-- `` `{:string}` `` → keeps the literal token and highlights it as plain text.
-- `` `x\{:js}` `` → renders literal `x{:js}` (single-backslash escape, one per span).
-- `` `\{{:js}` `` → renders literal `{{:js}` (double-brace escape).
+- `` `const x = 1{:js}` `` → `const x = 1` が JavaScript としてハイライトされます。
+- `` `{:string}` `` → リテラルトークンを保持したままプレーンテキストとしてハイライトします。
+- `` `x\{:js}` `` → リテラルの `x{:js}` としてレンダリング(1 スパンにつき 1 回のバックスラッシュエスケープ)。
+- `` `\{{:js}` `` → リテラルの `{{:js}` としてレンダリング(ダブルブレースエスケープ)。
 
-### Output markup
+### 出力マークアップ
 
 ```html
 <figure data-rehype-pretty-code-figure>
@@ -107,24 +107,8 @@ Inline code spans can specify a language with a trailing `{:lang}`:
 </figure>
 ```
 
-Theme colors are emitted as `--shiki-<key>` CSS variables on each `<pre>`. Style them yourself or reuse your existing rehype-pretty-code CSS — the selectors match.
+テーマカラーは各 `<pre>` に `--shiki-<key>` CSS 変数として出力されます。スタイリングは自身で行ってください。
 
-### Migrating from rehype-pretty-code
-
-1. Swap the import: `rehypePrettyCode` → `rehypeKagayaki`, default export → named export.
-2. `theme: "github-dark"` → `themes: "github-dark"`; `theme: { dark, light }` → `themes: { dark, light }` (keys drive the CSS-variable suffixes).
-3. `keepBackground`, `onVisitLine`, `onVisitHighlightedLine`, `onVisitHighlightedChars`, `transformers` carry over as-is.
-4. Everything emitted under `data-rehype-pretty-code-*` / `data-line` / `data-highlighted-line` is unchanged, so your existing CSS keeps working.
-5. Delete the "style tag repeated 30 times in a page" workaround — kagayaki deduplicates the copy-button style automatically.
-
-### Improvements over rehype-pretty-code
-
-- Highlighter instances are cached on `globalThis` and reused across pipelines — no repeated WASM/grammar loads.
-- Copy-button `<style>` is emitted once per document instead of per code block.
-- Escapes work mid-string (`` `x\{:js}` ``), not only at the start.
-- `{:lang}` inline highlighting and `{:string}` scope tokens are first-class, with plain-text fallback instead of a crash when a language fails to load.
-- Named export only (`rehypeKagayaki`) — no default-export ambiguity across CJS/ESM.
-
-## License
+## ライセンス
 
 MIT © [Tomoki Ota](https://github.com/tomo1227)

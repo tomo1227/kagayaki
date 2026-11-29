@@ -1,0 +1,28 @@
+{
+	"name": "kagayaki",
+	"image": "mcr.microsoft.com/devcontainers/base:bookworm",
+	"features": {
+		"ghcr.io/devcontainers/features/node:1": {
+			"version": "lts"
+		},
+		"ghcr.io/devcontainers-extra/features/bun:1": {
+			"version": "latest"
+		}
+	},
+	"remoteUser": "vscode",
+	"postCreateCommand": "bun install --frozen-lockfile",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"oven.bun-vscode",
+				"editorconfig.editorconfig"
+			],
+			"settings": {
+				"typescript.tsdk": "node_modules/typescript/lib",
+				"files.exclude": {
+					"dist": true
+				}
+			}
+		}
+	}
+}
