@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>オプション — kagayaki</title>
+  <meta name="description" content="rehypeKagayaki に渡せる全オプションの一覧。themes、defaultLang、keepBackground、grid、copyButton、transformers、bypassInlineCode、onVisit フック。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../css/docs.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">✨</span>kagayaki</a>
+      <nav class="topbar-nav">
+        <a href="./install.html">インストール</a>
+        <a href="./quickstart.html">クイックスタート</a>
+        <a href="./meta.html">メタ構文</a>
+        <a href="./options.html" class="active">オプション</a>
+        <a href="./output.html">出力マークアップ</a>
+        <a href="./theming.html">テーマ</a>
+        <a href="./copy-button.html">コピーボタン</a>
+        <a href="./hooks.html">フック</a>
+      </nav>
+      <button class="theme-toggle" type="button"></button>
+      <a class="topbar-github" href="https://github.com/tomo1227/kagayaki" target="_blank" rel="noopener noreferrer" title="GitHub リポジトリ">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="docs-main container">
+    <aside class="docs-sidebar">
+      <ul>
+        <li><a href="./install.html">インストール</a></li>
+        <li><a href="./quickstart.html">クイックスタート</a></li>
+        <li><a href="./meta.html">メタ構文</a></li>
+        <li><a href="./options.html" class="active">オプション</a></li>
+        <li><a href="./output.html">出力マークアップ</a></li>
+        <li><a href="./theming.html">テーマ</a></li>
+        <li><a href="./copy-button.html">コピーボタン</a></li>
+        <li><a href="./hooks.html">フック</a></li>
+      </ul>
+    </aside>
+
+    <article class="docs-content">
+      <h1>オプション</h1>
+      <p><code>rehypeKagayaki(options)</code> に渡せるオプションの一覧です。</p>
+
+      <h2>一覧</h2>
+      <table>
+        <thead>
+          <tr><th>オプション</th><th>型</th><th>デフォルト</th><th>説明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>themes</code></td>
+            <td><code>string | Record&lt;string, string&gt;</code></td>
+            <td>—（必須）</td>
+            <td>Shiki テーマ名のマップ。キー名が CSS 変数の接尾辞（<code>--shiki-&lt;key&gt;</code>）になります。例: <code>{ dark: "github-dark", light: "github-light" }</code>。文字列 1 つを渡した場合はダークテーマ 1 つとして扱われ、そのテーマ名が <code>data-theme</code> に入ります。</td>
+          </tr>
+          <tr>
+            <td><code>defaultLang</code></td>
+            <td><code>string</code></td>
+            <td><code>"plaintext"</code></td>
+            <td>言語指定がない / 不明な言語のときに使う言語。不明な言語名自体は <code>data-language</code> に保持されます。</td>
+          </tr>
+          <tr>
+            <td><code>keepBackground</code></td>
+            <td><code>boolean</code></td>
+            <td><code>true</code></td>
+            <td><code>false</code> にすると、テーマの背景色を出力に反映しません。</td>
+          </tr>
+          <tr>
+            <td><code>grid</code></td>
+            <td><code>boolean</code></td>
+            <td><code>true</code></td>
+            <td><code>code</code> 要素に <code>display: grid</code> を設定し、各行がグリッド行になります。行ハイライトや行番号の CSS と相性が良いです。</td>
+          </tr>
+          <tr>
+            <td><code>copyButton</code></td>
+            <td><code>CopyButtonOptions</code></td>
+            <td>省略時は無効</td>
+            <td>コピーボタンの動作と見た目。指定しない場合、ボタンは追加されません。<a href="./copy-button.html">コピーボタン</a>ページを参照。</td>
+          </tr>
+          <tr>
+            <td><code>transformers</code></td>
+            <td><code>ShikiTransformer[]</code></td>
+            <td><code>[]</code></td>
+            <td>Shiki のトランスフォーマーをそのまま渡せます。</td>
+          </tr>
+          <tr>
+            <td><code>bypassInlineCode</code></td>
+            <td><code>boolean</code></td>
+            <td><code>false</code></td>
+            <td><code>true</code> にするとインラインコードのハイライトを行いません。<code>\{:lang}</code> のエスケープ処理も行われず、テキストはそのまま出力されます。</td>
+          </tr>
+          <tr>
+            <td><code>onVisitTitle</code> 系</td>
+            <td>フック</td>
+            <td>—</td>
+            <td>出力の各要素を訪問するフック。詳細は<a href="./hooks.html">フック</a>ページを参照。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>themes</h2>
+      <p>キー名は自由です。Shiki に登録されているテーマ名（またはテーマオブジェクト）を値にします。キーごとに CSS 変数 <code>--shiki-&lt;key&gt;</code> / <code>--shiki-&lt;key&gt;-bg</code> が出力されます。</p>
+      <div class="codeblock">
+        <pre tabindex="0" data-language="ts" data-theme="github-dark github-light"><code style="display: grid;"><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">rehypeKagayaki({</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">  themes: {</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">    dark: </span><span style="--shiki-dark:#a5d6ff;--shiki-light:#0a3069">"github-dark"</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">,</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">    light: </span><span style="--shiki-dark:#a5d6ff;--shiki-light:#0a3069">"github-light"</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">,</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">  },</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">})</span></span></code></pre>
+      </div>
+
+      <h2>copyButton</h2>
+      <table>
+        <thead>
+          <tr><th>サブオプション</th><th>型</th><th>デフォルト</th><th>説明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>visibility</code></td><td><code>"always" | "hover"</code></td><td><code>"hover"</code></td><td>ボタンの表示タイミング。</td></tr>
+          <tr><td><code>feedbackDuration</code></td><td><code>number</code></td><td><code>3000</code></td><td>コピー成功表示（✓ アイコン）の継続時間（ms）。</td></tr>
+          <tr><td><code>copyIcon</code> / <code>successIcon</code></td><td><code>string</code></td><td>内蔵 SVG</td><td>ボタンに表示するアイコン（URL）。差し替え可能。</td></tr>
+          <tr><td><code>copyLabel</code> / <code>copiedLabel</code></td><td><code>string</code></td><td><code>"Copy code"</code> / <code>"Copied!"</code></td><td>ボタンの <code>title</code> / <code>aria-label</code> に設定されるラベル。</td></tr>
+        </tbody>
+      </table>
+      <p>詳細は<a href="./copy-button.html">コピーボタン</a>ページを参照してください。</p>
+
+      <h2>onVisit* フック</h2>
+      <p>出力される各要素（各行 / ハイライト行 / ハイライト文字 / title / caption）に変更を加えられるフックです。<a href="./hooks.html">フック</a>ページを参照してください。</p>
+
+      <nav class="page-nav">
+        <a href="./meta.html">← メタ構文</a>
+        <a href="./output.html">出力マークアップ →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>MIT © <a href="https://github.com/tomo1227" target="_blank" rel="noopener noreferrer">Tomoki Ota</a> — <a href="https://github.com/tomo1227/kagayaki" target="_blank" rel="noopener noreferrer">tomo1227/kagayaki</a></p>
+      <p><a href="https://shiki.style" target="_blank" rel="noopener noreferrer">Shiki</a> × <a href="https://github.com/rehypejs/rehype" target="_blank" rel="noopener noreferrer">rehype</a> で構築</p>
+    </div>
+  </footer>
+
+  <script src="../js/theme.js"></script>
+</body>
+</html>
