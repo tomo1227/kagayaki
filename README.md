@@ -5,6 +5,8 @@
 [![npm](https://img.shields.io/npm/v/kagayaki)](https://www.npmjs.com/package/kagayaki)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
+📖 **[使い方（ドキュメントサイト）](https://tomo1227.github.io/kagayaki/)** — インストール、クイックスタート、オプション、メタ構文などの詳細はこちら。
+
 - **設定不要のデュアルテーマ** — `{ dark, light }` を渡すだけで、`prefers-color-scheme` や任意のクラス/ダークモードトグルに追従する CSS 変数出力を得られます。
 - **親しみやすい出力** — すでに各種ツールが対応している `data-line` / `data-highlighted-line` マークアップと同じものを出力します。
 - **高速** — ハイライターは `globalThis` 上でキャッシュされ、パイプライン全体で共有されます。同一のオプションでは再構築されません。

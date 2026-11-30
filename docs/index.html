@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kagayaki — ドキュメント</title>
+  <meta name="description" content="Shiki 製の rehype プラグイン kagayaki の使い方。インストール、クイックスタート、メタ構文、テーマ、コピーボタン、フックの解説。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/docs.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">✨</span>kagayaki</a>
+      <nav class="topbar-nav">
+        <a href="./pages/install.html">インストール</a>
+        <a href="./pages/quickstart.html">クイックスタート</a>
+        <a href="./pages/meta.html">メタ構文</a>
+        <a href="./pages/options.html">オプション</a>
+        <a href="./pages/output.html">出力マークアップ</a>
+        <a href="./pages/theming.html">テーマ</a>
+        <a href="./pages/copy-button.html">コピーボタン</a>
+        <a href="./pages/hooks.html">フック</a>
+      </nav>
+      <button class="theme-toggle" type="button"></button>
+      <a class="topbar-github" href="https://github.com/tomo1227/kagayaki" target="_blank" rel="noopener noreferrer" title="GitHub リポジトリ">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker">rehype + shiki によるシンタックスハイライト</p>
+        <h1>kagayaki<span class="hero-accent">✦</span></h1>
+        <p class="hero-lead">
+          rehype-pretty-code を再構築した、モダンで高速・設定可能なコードハイライト用 rehype
+          プラグイン。デュアルテーマ、行ハイライト、行番号、コピーボタン、柔軟なメタ構文をそなえています。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./pages/quickstart.html">クイックスタート</a>
+          <a class="btn" href="./pages/meta.html">メタ構文リファレンス</a>
+          <a class="btn btn-github" href="https://github.com/tomo1227/kagayaki" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="hero-badges">
+          <a href="https://www.npmjs.com/package/kagayaki"><img src="https://img.shields.io/npm/v/kagayaki" alt="npm バージョン" /></a>
+          <a href="https://github.com/tomo1227/kagayaki/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT ライセンス" /></a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>特徴</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>🎛️ 設定不要のデュアルテーマ</h3>
+            <p><code>{ dark, light }</code> を渡すだけで、<code>prefers-color-scheme</code> やクラスベースのダークモードトグルに追従する CSS 変数出力を得られます。</p>
+          </div>
+          <div class="feature-card">
+            <h3>🧩 親しみやすい出力</h3>
+            <p>すでに各種ツールが対応している <code>data-line</code> / <code>data-highlighted-line</code> マークアップと同じものを出力します。既存の CSS がそのまま使えます。</p>
+          </div>
+          <div class="feature-card">
+            <h3>⚡ 高速</h3>
+            <p>ハイライターは <code>globalThis</code> 上でキャッシュされ、パイプライン全体で共有されます。同一オプションでは再構築されません。</p>
+          </div>
+          <div class="feature-card">
+            <h3>🧹 スタイルの重複出力なし</h3>
+            <p>コピーボタン用の <code>&lt;style&gt;</code> はコードブロックごとではなく、ドキュメントごとに 1 回だけ注入されます。</p>
+          </div>
+          <div class="feature-card">
+            <h3>✍️ 表現力豊かなメタ構文</h3>
+            <p>行ハイライト <code>{1,3-5}</code>、単語マッチ <code>/word/2</code>、タイトル・キャプション、行番号をフェンスの info string に直接書けます。</p>
+          </div>
+          <div class="feature-card">
+            <h3>🔒 確実に機能するエスケープ</h3>
+            <p><code>`\{:js}`</code> はリテラルテキスト <code>`{:js}`</code> としてレンダリングされ、文字列途中の <code>`x\{:js}`</code> もプレフィックスを保持します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>クイックスタート</h2>
+        <p>Codeblock は kagayaki の出力 + サンプル CSS でレンダリングしています。<span class="theme-hint" id="theme-hint"></span></p>
+        <div class="codeblock" data-lang="ts">
+          <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>unified での組み込み</figcaption>
+          <pre tabindex="0" data-language="ts" data-theme="github-dark github-light"><code style="display: grid;"><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">import { unified } from "unified";</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">import remarkRehype from "remark-rehype";</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">import rehypeStringify from "rehype-stringify";</span></span><span data-highlighted-line><span style="--shiki-dark:#79c0ff;--shiki-light:#0550ae">import</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e"> { rehypeKagayaki } from </span><span style="--shiki-dark:#a5d6ff;--shiki-light:#0a3069">"kagayaki"</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">;</span></span><span><span></span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">await unified()</span></span><span data-highlighted-line><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">  .use(rehypeKagayaki, {</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">    themes: { dark: </span><span style="--shiki-dark:#a5d6ff;--shiki-light:#0a3069">"github-dark"</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">, light: </span><span style="--shiki-dark:#a5d6ff;--shiki-light:#0a3069">"github-light"</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e"> },</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">    copyButton: { visibility: </span><span style="--shiki-dark:#a5d6ff;--shiki-light:#0a3069">"hover"</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e"> },</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">  })</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">  .use(remarkRehype)</span></span><span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">  .use(rehypeStringify);</span></span></code></pre>
+          <figcaption class="rehype-pretty-code-caption" data-rehype-pretty-code-caption>npm / bun / pnpm に対応 — 詳細はインストールページへ</figcaption>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>デモ</h2>
+        <p>下記はすべて kagayaki の出力 + <a href="./pages/theming.html">サンプル CSS</a> を静的に再現したものです。</p>
+
+        <div class="demo-list">
+          <div class="demo-item">
+            <p class="demo-item-head"><code>```ts {1,3} title="main.ts" showLineNumbers</code></p>
+            <div class="codeblock" data-lang="ts">
+              <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>main.ts</figcaption>
+              <pre tabindex="0" data-language="ts" data-theme="github-dark github-light"><code style="display: grid;" data-line-numbers data-line-numbers-max-digits="1"><span data-line data-highlighted-line><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">function greet(name: string): string {</span></span><span data-line><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">  return `Hello, ${name}!`;</span></span><span data-line data-highlighted-line><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">}</span></span></code></pre>
+            </div>
+          </div>
+          <div class="demo-item">
+            <p class="demo-item-head"><code>```ts {1} /port/2 showLineNumbers{8080}</code></p>
+            <div class="codeblock" data-lang="ts">
+              <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>server.ts</figcaption>
+              <pre tabindex="0" data-language="ts" data-theme="github-dark github-light"><code style="display: grid; counter-set: line 8079;" data-line-numbers data-line-numbers-max-digits="4"><span data-line data-highlighted-line><span style="--shiki-dark:#79c0ff;--shiki-light:#0550ae">import</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e"> express from </span><span style="--shiki-dark:#a5d6ff;--shiki-light:#0a3069">"express"</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">;</span></span><span data-line><span></span></span><span data-line><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">const app = express();</span></span><span data-line><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">const host = </span><span style="--shiki-dark:#a5d6ff;--shiki-light:#0a3069">"0.0.0.0"</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">;</span></span><span data-line><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">const port = 8080;</span></span><span data-line><span></span></span><span data-line><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">app.listen(</span><span><mark data-highlighted-chars>port</mark></span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">, host, () =&gt; {</span></span><span data-line><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">  console.log(</span><span style="--shiki-dark:#a5d6ff;--shiki-light:#0a3069">`listening on ${host}:${port}`</span><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">);</span></span><span data-line><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">});</span></span></code></pre>
+              <div class="demo-note">/port/2 — 2 番目の出現箇所（app.listen 行）がハイライトされます</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>ドキュメント</h2>
+        <ul class="doc-links">
+          <li><a href="./pages/install.html">インストール</a> — npm / bun / pnpm、peer deps、型の取得</li>
+          <li><a href="./pages/quickstart.html">クイックスタート</a> — unified での組み込み、MDX・Astro での利用</li>
+          <li><a href="./pages/meta.html">メタ構文</a> — 行ハイライト、単語ハイライト、タイトル・キャプション、行番号</li>
+          <li><a href="./pages/options.html">オプション</a> — 全オプションの一覧と詳細</li>
+          <li><a href="./pages/output.html">出力マークアップ</a> — figure / pre / code の構造とデータ属性</li>
+          <li><a href="./pages/theming.html">テーマ</a> — <code>--shiki-*</code> 変数、サンプル CSS、色の上書き</li>
+          <li><a href="./pages/copy-button.html">コピーボタン</a> — 有効化、カスタマイズ、スタイルの重複回避</li>
+          <li><a href="./pages/hooks.html">フック</a> — onVisit* / transformers での出力のカスタマイズ</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>MIT © <a href="https://github.com/tomo1227" target="_blank" rel="noopener noreferrer">Tomoki Ota</a> — <a href="https://github.com/tomo1227/kagayaki" target="_blank" rel="noopener noreferrer">tomo1227/kagayaki</a></p>
+      <p><a href="https://shiki.style" target="_blank" rel="noopener noreferrer">Shiki</a> × <a href="https://github.com/rehypejs/rehype" target="_blank" rel="noopener noreferrer">rehype</a> で構築</p>
+    </div>
+  </footer>
+
+  <script src="./js/theme.js"></script>
+</body>
+</html>
