@@ -43,6 +43,11 @@ export function parseMeta(raw: string): ParsedMeta {
     const cls = classify(token);
 
     if (cls === "title") {
+      if (token.startsWith("title=")) {
+        console.warn(
+          `[kagayaki] The title="..." syntax is deprecated. Use lang:title, or title:'...' for titles with spaces.`,
+        );
+      }
       out.title = { text: stripQuotes(token.slice(6)), raw: token };
       i++;
       continue;

@@ -65,7 +65,7 @@ await unified()
 フェンスされたコードブロックの info string にオプションを指定できます:
 
 ````md
-```ts {1,3-5} title="app.ts" caption="highlighted"
+```ts:app.ts {1,3-5} caption="highlighted"
 const a = 1;
 const b = 2;
 const c = 3;
@@ -80,7 +80,9 @@ const c = 3;
 | `/word/2`、`/word/1-3`、`/word/{1:3}` | n 番目 / 範囲のオカレンスをハイライト。 |
 | `/word/{2}#id` | オカレンスにアンカー id を付与。 |
 | `=2` / `=2-4` | `{2}` / `{2-4}` の省略記法。 |
-| `title="…"` / `title:'…'` | `<figcaption>` タイトルをレンダリング。 |
+| `ts:app.ts` | 言語名の直後に `:タイトル` を付けてタイトルを表示（スペースなし）。 |
+| `title:'…'` | スペースを含むタイトルに使用可。`言語:タイトル` と併用した場合はこちらが優先。 |
+| `title="…"` | **非推奨。** 互換性のため引き続き使用でき、優先順位も変わりませんが、Markdown の処理時に警告が出ます。 |
 | `caption="…"` | `<figcaption>` キャプションをレンダリング。 |
 | `showLineNumbers` | 行番号を表示。 |
 | `showLineNumbers{5}` | 5 行目から行番号を表示。 |

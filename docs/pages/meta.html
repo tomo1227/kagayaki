@@ -75,10 +75,11 @@
       </div>
 
       <h2>タイトルとキャプション</h2>
-      <p><code>title="…"</code> はコードブロックの上部にタイトルを、<code>caption="…"</code> は下部にキャプションを表示します。タイトルは <code>title:'…'</code> の形式も使えます。</p>
+      <p>言語名の直後に <code>:タイトル</code> を付けると、コードブロックの上部にタイトルを表示できます。スペースを含むタイトルには <code>title:'…'</code> を使います。<code>caption="…"</code> は下部にキャプションを表示します。</p>
+      <p><strong>非推奨:</strong> <code>title="…"</code> は互換性のため引き続き使えますが、Markdown の処理時に警告が出ます。<code>言語:タイトル</code> とメタ情報の両方でタイトルを指定した場合は、従来どおりメタ情報のタイトルが優先されます。</p>
       <div class="codeblock">
         <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>Markdown</figcaption>
-        <pre tabindex="0" data-language="md" data-theme="github-dark github-light"><code><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">```ts title="server.ts" caption="Express サーバー" </span></code></pre>
+        <pre tabindex="0" data-language="md" data-theme="github-dark github-light"><code><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">```ts:server.ts caption="Express サーバ"</span></code></pre>
       </div>
 
       <h2>行番号</h2>
