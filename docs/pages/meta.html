@@ -45,64 +45,116 @@
 
     <article class="docs-content">
       <h1>メタ構文</h1>
-      <p>コードフェンスの info string（<code>```ts のあとに続ける文字列</code>）で、行ハイライトやタイトルなどを指定できます。</p>
+      <p>コードフェンスの info string（<code>```ts のあとに続ける文字列</code>）で、行ハイライトやタイトルなどを指定できます。各 Markdown 例のすぐ下に、kagayaki とこのサイトの CSS でレンダリングした結果を示します。</p>
 
       <h2>行ハイライト</h2>
       <p><code>{ }</code> に行番号をカンマ区切りで指定します。ハイライトされた行には <code>data-highlighted-line</code> 属性が付きます。</p>
       <div class="codeblock">
         <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>Markdown</figcaption>
-        <pre tabindex="0" data-language="md" data-theme="github-dark github-light"><code><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">```ts {1,3-5}</span></code></pre>
+        <pre tabindex="0" data-language="md"><code>```ts {1,3-5}
+const x = 1;
+const y = 2;
+const sum = x + y;
+console.log(sum);
+export { sum };
+```</code></pre>
       </div>
+      <figure data-rehype-pretty-code-figure>
+        <pre style="--shiki-dark:#e1e4e8;--shiki-light:#24292e;--shiki-dark-bg:#24292e;--shiki-light-bg:#fff" tabindex="0" data-language="ts" data-theme="github-dark github-light"><code data-language="ts" data-theme="github-dark github-light" style="display: grid;"><span class="line" data-highlighted-line><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">const</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> x</span><span style="--shiki-dark:#F97583;--shiki-light:#D73A49"> =</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> 1</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">;</span></span>
+<span class="line"><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">const</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> y</span><span style="--shiki-dark:#F97583;--shiki-light:#D73A49"> =</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> 2</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">;</span></span>
+<span class="line" data-highlighted-line><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">const</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> sum</span><span style="--shiki-dark:#F97583;--shiki-light:#D73A49"> =</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E"> x </span><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">+</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E"> y;</span></span>
+<span class="line" data-highlighted-line><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">console.</span><span style="--shiki-dark:#B392F0;--shiki-light:#6F42C1">log</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">(sum);</span></span>
+<span class="line" data-highlighted-line><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">export</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E"> { sum };</span></span></code></pre>
+      </figure>
 
       <h2>単語ハイライト</h2>
       <p><code>/word/</code> で一致した単語を <code>&lt;mark data-highlighted-chars&gt;</code> で囲みます。</p>
       <div class="codeblock">
         <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>Markdown</figcaption>
-        <pre tabindex="0" data-language="md" data-theme="github-dark github-light"><code><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">```ts /port/</span></code></pre>
+        <pre tabindex="0" data-language="md"><code>```ts /port/
+const port = 8080;
+```</code></pre>
       </div>
+      <figure data-rehype-pretty-code-figure>
+        <pre style="--shiki-dark:#e1e4e8;--shiki-light:#24292e;--shiki-dark-bg:#24292e;--shiki-light-bg:#fff" tabindex="0" data-language="ts" data-theme="github-dark github-light"><code data-language="ts" data-theme="github-dark github-light" style="display: grid;"><span class="line"><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">const</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> <mark data-highlighted-chars><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5">port</span></mark></span><span style="--shiki-dark:#F97583;--shiki-light:#D73A49"> =</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> 8080</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">;</span></span></code></pre>
+      </figure>
 
       <h3>出現位置の指定</h3>
       <p>同じ単語が複数回出現する場合、<code>/word/N</code>（N 番目のみ）や <code>/word/1-3</code>（範囲）で出現位置を絞れます。出現位置を指定しない場合、<strong>ソース中に 1 回だけ出現するときのみ</strong>ハイライトされます（複数回出現する場合は何もしません）。</p>
       <div class="codeblock">
         <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>Markdown</figcaption>
-        <pre tabindex="0" data-language="md" data-theme="github-dark github-light"><code><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">```ts /port/2</span></code></pre>
+        <pre tabindex="0" data-language="md"><code>```ts /port/2
+const port = 8080;
+start(port);
+```</code></pre>
       </div>
+      <figure data-rehype-pretty-code-figure>
+        <pre style="--shiki-dark:#e1e4e8;--shiki-light:#24292e;--shiki-dark-bg:#24292e;--shiki-light-bg:#fff" tabindex="0" data-language="ts" data-theme="github-dark github-light"><code data-language="ts" data-theme="github-dark github-light" style="display: grid;"><span class="line"><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">const</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> port</span><span style="--shiki-dark:#F97583;--shiki-light:#D73A49"> =</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> 8080</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">;</span></span>
+<span class="line"><span style="--shiki-dark:#B392F0;--shiki-light:#6F42C1">start</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">(<mark data-highlighted-chars><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">port</span></mark>);</span></span></code></pre>
+      </figure>
 
       <h2>行ハイライト + 単語ハイライトの組み合わせ</h2>
       <div class="codeblock">
         <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>Markdown</figcaption>
-        <pre tabindex="0" data-language="md" data-theme="github-dark github-light"><code><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">```ts {1} /port/2</span></code></pre>
+        <pre tabindex="0" data-language="md"><code>```ts {1} /port/2
+const port = 8080;
+start(port);
+```</code></pre>
       </div>
+      <figure data-rehype-pretty-code-figure>
+        <pre style="--shiki-dark:#e1e4e8;--shiki-light:#24292e;--shiki-dark-bg:#24292e;--shiki-light-bg:#fff" tabindex="0" data-language="ts" data-theme="github-dark github-light"><code data-language="ts" data-theme="github-dark github-light" style="display: grid;"><span class="line" data-highlighted-line><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">const</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> port</span><span style="--shiki-dark:#F97583;--shiki-light:#D73A49"> =</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> 8080</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">;</span></span>
+<span class="line"><span style="--shiki-dark:#B392F0;--shiki-light:#6F42C1">start</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">(<mark data-highlighted-chars><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">port</span></mark>);</span></span></code></pre>
+      </figure>
 
       <h2>タイトルとキャプション</h2>
       <p>言語名の直後に <code>:タイトル</code> を付けると、コードブロックの上部にタイトルを表示できます。スペースを含むタイトルには <code>title:'…'</code> を使います。<code>caption="…"</code> は下部にキャプションを表示します。</p>
       <p><strong>非推奨:</strong> <code>title="…"</code> は互換性のため引き続き使えますが、Markdown の処理時に警告が出ます。<code>言語:タイトル</code> とメタ情報の両方でタイトルを指定した場合は、従来どおりメタ情報のタイトルが優先されます。</p>
       <div class="codeblock">
         <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>Markdown</figcaption>
-        <pre tabindex="0" data-language="md" data-theme="github-dark github-light"><code><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">```ts:server.ts caption="Express サーバ"</span></code></pre>
+        <pre tabindex="0" data-language="md"><code>```ts:server.ts caption="Express サーバ"
+app.listen(8080);
+```</code></pre>
       </div>
+      <figure data-rehype-pretty-code-figure>
+        <div data-rehype-pretty-code-title class="rehype-pretty-code-title">server.ts</div>
+        <pre style="--shiki-dark:#e1e4e8;--shiki-light:#24292e;--shiki-dark-bg:#24292e;--shiki-light-bg:#fff" tabindex="0" data-language="ts" data-theme="github-dark github-light"><code data-language="ts" data-theme="github-dark github-light" style="display: grid;"><span class="line"><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">app.</span><span style="--shiki-dark:#B392F0;--shiki-light:#6F42C1">listen</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">(</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5">8080</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">);</span></span></code></pre>
+        <figcaption data-rehype-pretty-code-caption class="rehype-pretty-code-caption">Express サーバ</figcaption>
+      </figure>
 
       <h2>行番号</h2>
       <p><code>showLineNumbers</code> で行番号を表示します。<code>showLineNumbers{5}</code> で開始番号を指定できます（スペースを開けて <code>showLineNumbers {5}</code> でも可）。開始番号を指定した場合、番号はその値から始まります。</p>
       <div class="codeblock">
         <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>Markdown</figcaption>
-        <pre tabindex="0" data-language="md" data-theme="github-dark github-light"><code><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">```ts showLineNumbers</span></code></pre>
+        <pre tabindex="0" data-language="md"><code>```ts showLineNumbers{5}
+const port = 8080;
+start(port);
+```</code></pre>
       </div>
+      <figure data-rehype-pretty-code-figure>
+        <pre style="--shiki-dark:#e1e4e8;--shiki-light:#24292e;--shiki-dark-bg:#24292e;--shiki-light-bg:#fff" tabindex="0" data-language="ts" data-theme="github-dark github-light"><code data-language="ts" data-theme="github-dark github-light" style="display: grid;;counter-set: line 4;" data-line-numbers data-line-numbers-max-digits="1"><span class="line" data-line><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">const</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> port</span><span style="--shiki-dark:#F97583;--shiki-light:#D73A49"> =</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> 8080</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">;</span></span>
+<span class="line" data-line><span style="--shiki-dark:#B392F0;--shiki-light:#6F42C1">start</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">(port);</span></span></code></pre>
+      </figure>
       <p>行番号を有効にすると、<code>code</code> 要素に <code>data-line-numbers</code> 属性と <code>data-line-numbers-max-digits</code> 属性が付き、各行の <code>span</code> に <code>data-line</code> 属性が付きます。CSS は <a href="./theming.html">テーマ</a>ページのサンプルを参照してください。</p>
 
-      <h2>言語の上書き</h2>
-      <p><code>#</code> で始まるトークンを書くと、フェンスの言語名を上書きしてハイライトできます。</p>
+      <h2>言語の指定</h2>
+      <p>ハイライトに使う言語は、開始フェンスの直後に指定します。メタ構文で言語を上書きすることはできません。</p>
       <div class="codeblock">
         <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>Markdown</figcaption>
-        <pre tabindex="0" data-language="md" data-theme="github-dark github-light"><code><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">``` #ts</span></code></pre>
+        <pre tabindex="0" data-language="md"><code>```ts
+let port: number;
+```</code></pre>
       </div>
+      <figure data-rehype-pretty-code-figure>
+        <pre style="--shiki-dark:#e1e4e8;--shiki-light:#24292e;--shiki-dark-bg:#24292e;--shiki-light-bg:#fff" tabindex="0" data-language="ts" data-theme="github-dark github-light"><code data-language="ts" data-theme="github-dark github-light" style="display: grid;"><span class="line"><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">let</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E"> port</span><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">:</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> number</span><span style="--shiki-dark:#E1E4E8;--shiki-light:#24292E">;</span></span></code></pre>
+      </figure>
 
-      <h2>インラインコード</h2>
+      <h2 id="inline-code">インラインコード</h2>
       <p>インラインコードでは <code>`code{:lang}</code> の形式で言語を指定し、ハイライトできます。</p>
       <div class="codeblock">
         <figcaption class="rehype-pretty-code-title" data-rehype-pretty-code-title>Markdown</figcaption>
         <pre tabindex="0" data-language="md" data-theme="github-dark github-light"><code><span style="--shiki-dark:#c9d1d9;--shiki-light:#24292e">`const x = 1{:js}`</span></code></pre>
       </div>
+      <p>表示例: <code data-language="js" data-theme="github-dark github-light"><span style="--shiki-dark:#F97583;--shiki-light:#D73A49">const</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> x</span><span style="--shiki-dark:#F97583;--shiki-light:#D73A49"> =</span><span style="--shiki-dark:#79B8FF;--shiki-light:#005CC5"> 1</span></code></p>
       <p>エスケープしたい場合はバックスラッシュを 1 つ前置します（<code>`\{:js}</code> → リテラルテキスト <code>`{:js}</code>）。ただし <code>bypassInlineCode: true</code> を設定した場合はエスケープ処理も行われず、テキストはそのまま出力されます。</p>
 
       <nav class="page-nav">
