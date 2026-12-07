@@ -1,0 +1,31 @@
+name: APM CI
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  apm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Read APM version
+        id: apm
+        uses: mikefarah/yq@f2944b823f84906a127dbd29e4c2a3e60c4e550e # v4.54.3
+        with:
+          cmd: yq -e '.apm_version' apm.lock.yaml
+      - name: Setup APM
+        uses: microsoft/apm-action@64544310be26812256300543071bfbaa8bc93aad # v1.12.0
+        with:
+          apm-version: ${{ steps.apm.outputs.result }}
+          setup-only: "true"
+      - name: Install APM dependencies
+        run: apm install --frozen --policy ./apm-policy.yml
+      - name: Audit APM dependencies
+        run: apm audit --ci --policy ./apm-policy.yml

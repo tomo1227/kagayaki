@@ -111,6 +111,11 @@ const c = 3;
 
 テーマカラーは各 `<pre>` に `--shiki-<key>` CSS 変数として出力されます。スタイリングは自身で行ってください。
 
+## 開発環境
+
+VS Code の **Dev Containers: Rebuild Container** を実行すると、Bun の依存関係と APM CLI がインストールされます。
+Copilot 用のパッケージは自動では展開されません。[apm.yml](./apm.yml) の内容を確認してから、コンテナ内のリポジトリルートで `apm install` を実行してください。
+
 ## ライセンス
 
 MIT © [Tomoki Ota](https://github.com/tomo1227)

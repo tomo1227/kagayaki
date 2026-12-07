@@ -7,3 +7,10 @@ dist/
 
 # caches
 .cache/
+
+# APM dependencies
+apm_modules/
+/.agents/skills/apm-usage/
+/.agents/skills/git-commit/
+/.agents/skills/typescript-advanced-types/
+/.github/agents/apm-expert.agent.md
