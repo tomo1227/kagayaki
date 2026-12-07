@@ -51,8 +51,13 @@ function getLangFromCode(classList: unknown[]): string | undefined {
   return undefined;
 }
 
-function parseLang(classList: unknown[]): string {
-  return getLangFromCode(classList) ?? "plaintext";
+function parseFenceInfo(classList: unknown[]): { lang: string; title?: string } {
+  const info = getLangFromCode(classList) ?? "plaintext";
+  const separator = info.indexOf(":");
+  if (separator > 0 && separator < info.length - 1) {
+    return { lang: info.slice(0, separator), title: info.slice(separator + 1) };
+  }
+  return { lang: info };
 }
 
 function getRawMeta(codeEl: Element): string {
@@ -220,7 +225,7 @@ export const rehypeKagayaki: Plugin<[KagayakiOptions?], Root> = function rehypeK
 
     for (const block of blocks) {
       const { parent, index, pre, code } = block;
-      const lang = parseLang(getClassList(code));
+      const { lang, title: fenceTitle } = parseFenceInfo(getClassList(code));
       const rawMeta = getRawMeta(code);
       if (lang === "math") continue;
 
@@ -228,6 +233,7 @@ export const rehypeKagayaki: Plugin<[KagayakiOptions?], Root> = function rehypeK
       source = source.replace(/\n$/, "");
 
       const parsed = parseMeta(rawMeta);
+      const title = parsed.title?.text ?? fenceTitle;
       const metaPayload = { __raw: rawMeta };
 
       const shikiOptions = {
@@ -333,14 +339,14 @@ export const rehypeKagayaki: Plugin<[KagayakiOptions?], Root> = function rehypeK
       }
 
       const figureChildren: ElementContent[] = [];
-      if (parsed.title) {
+      if (title !== undefined) {
         const titleEl = makeElement(
           parsed.caption ? "div" : "figcaption",
           {
             "data-rehype-pretty-code-title": "",
             class: "rehype-pretty-code-title",
           },
-          [{ type: "text", value: parsed.title.text }],
+          [{ type: "text", value: title }],
         );
         if (onVisitTitle) onVisitTitle(titleEl);
         figureChildren.push(titleEl);
