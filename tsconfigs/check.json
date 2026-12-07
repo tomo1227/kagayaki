@@ -16,13 +16,7 @@
     "moduleDetection": "force",
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
-    "noEmit": true,
-    "baseUrl": "..",
-    "paths": {
-      "#index": [
-        "../src/index.ts"
-      ]
-    }
+    "noEmit": true
   },
   "include": [
     "../src",
