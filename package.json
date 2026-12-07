@@ -1,6 +1,6 @@
 {
   "name": "kagayaki",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A modern, fast, and configurable rehype plugin for code syntax highlighting, powered by Shiki. A drop-in reimagining of rehype-pretty-code.",
   "keywords": [
     "rehype",
