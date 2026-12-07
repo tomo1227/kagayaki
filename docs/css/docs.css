@@ -507,7 +507,8 @@ pre[data-language] code {
 }
 
 pre[tabindex="0"] code span,
-pre[data-language] code span {
+pre[data-language] code span,
+code[data-language][data-theme] > span[style] {
   color: var(--shiki-light);
 }
 
@@ -520,7 +521,8 @@ pre[data-language] code span {
   }
 
   :root:not(.light) pre[tabindex="0"] code span,
-  :root:not(.light) pre[data-language] code span {
+  :root:not(.light) pre[data-language] code span,
+  :root:not(.light) code[data-language][data-theme] > span[style] {
     color: var(--shiki-dark);
   }
 }
@@ -532,7 +534,8 @@ html.dark pre[data-language] {
 }
 
 html.dark pre[tabindex="0"] code span,
-html.dark pre[data-language] code span {
+html.dark pre[data-language] code span,
+html.dark code[data-language][data-theme] > span[style] {
   color: var(--shiki-dark);
 }
 
@@ -620,7 +623,6 @@ pre:has(code) button.rehype-pretty-copy {
   border: 0;
   border-radius: 6px;
   cursor: pointer;
-  outline: none;
   opacity: 0.5;
   background-color: transparent;
   background-position: center;
@@ -636,7 +638,7 @@ pre:has(code) button.rehype-pretty-copy:focus {
 }
 
 :root {
-  --copy-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23f0f6fc' opacity='0.6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='9' width='13' height='13' rx='2' ry='2'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/></svg>");
+  --copy-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23737f8b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='9' width='13' height='13' rx='2' ry='2'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/></svg>");
   --success-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2331d158' opacity='0.8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='9' width='13' height='13' rx='2' ry='2'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/><path d='m9 14 2 2 4-4'/></svg>");
 }
 
