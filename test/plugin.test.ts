@@ -180,6 +180,42 @@ describe("kagayaki meta", () => {
     expect((fig.children[2] as Element).tagName).toBe("figcaption");
   });
 
+  test("fence title preserves TypeScript highlighting and caption metadata", async () => {
+    const fig = await runBlock(
+      "ts:server.ts",
+      'caption="Express サーバ" {1}',
+      "const port: number = 3000;\n",
+      DEFAULT,
+    );
+    expect(fig.children[0]).toMatchObject({
+      tagName: "div",
+      properties: { "data-rehype-pretty-code-title": "" },
+      children: [{ type: "text", value: "server.ts" }],
+    });
+    const code = figureCode(fig);
+    expect(code.properties.dataLanguage).toBe("ts");
+    const line = flatLines(code)[0];
+    expect(line).toMatchObject({
+      properties: { "data-highlighted-line": "" },
+    });
+    expect(line?.children[0]).toMatchObject({
+      properties: { style: expect.stringContaining("--shiki-dark:") },
+    });
+    expect(fig.children[2]).toMatchObject({
+      tagName: "figcaption",
+      properties: { "data-rehype-pretty-code-caption": "" },
+      children: [{ type: "text", value: "Express サーバ" }],
+    });
+  });
+
+  test("explicit title metadata takes precedence over the fence title", async () => {
+    const fig = await runBlock("ts:server.ts", 'title="Server"', "1\n", DEFAULT);
+    expect(fig.children[0]).toMatchObject({
+      tagName: "figcaption",
+      children: [{ type: "text", value: "Server" }],
+    });
+  });
+
   test("metastring property is used when dataMeta is absent", async () => {
     const proc = unified().use(rehypeKagayaki, DEFAULT as never);
     const tree = {

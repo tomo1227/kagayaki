@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import { clearHighlighterCache } from "../src/cache.js";
 import { classify, parseLineNumbersOption, parseMeta, splitTop } from "../src/meta.js";
 
@@ -63,10 +63,27 @@ describe("parseMeta", () => {
     expect(m.words).toEqual([]);
   });
 
-  test("title and caption", () => {
-    const m = parseMeta('title="hello" caption="world"');
-    expect(m.title?.text).toBe("hello");
-    expect(m.caption?.text).toBe("world");
+  test("deprecated title still parses and warns with alternatives", () => {
+    const warn = spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const m = parseMeta('title="hello" caption="world"');
+      expect(m.title?.text).toBe("hello");
+      expect(m.caption?.text).toBe("world");
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn).toHaveBeenCalledWith(expect.stringMatching(/deprecated.*lang:title.*title:/));
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  test("quoted colon title with spaces does not warn", () => {
+    const warn = spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      expect(parseMeta("title:'my title'").title?.text).toBe("my title");
+      expect(warn).not.toHaveBeenCalled();
+    } finally {
+      warn.mockRestore();
+    }
   });
 
   test("title with colon form", () => {
